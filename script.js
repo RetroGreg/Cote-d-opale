@@ -141,7 +141,7 @@ const locations = [
     {
         id: 1,
         name: "Cap Blanc-Nez",
-        coords: [50.9150, 1.7630],
+        coords: [50.9217, 1.7057],
         category: "nature",
         description: "Le Cap Blanc-Nez est une falaise de craie située sur la Côte d'Opale. Il offre une vue imprenable sur la Manche et les falaises de Douvres par temps clair.",
         longDescription: "Culminant à 134 mètres, le Cap Blanc-Nez est l'un des sites les plus emblématiques de la Côte d'Opale. Par temps clair, on peut apercevoir les côtes anglaises à seulement 34 km. Le site est classé Grand Site de France depuis 2011 et fait partie des sites des Deux Caps.",
@@ -163,7 +163,7 @@ const locations = [
     {
         id: 2,
         name: "Cap Gris-Nez",
-        coords: [50.8685, 1.5963],
+        coords: [50.8710, 1.5778],
         category: "nature",
         description: "Le Cap Gris-Nez est une falaise rocheuse qui marque le point le plus proche de l'Angleterre. C'est un lieu idéal pour observer les oiseaux migrateurs.",
         longDescription: "Point le plus proche de l'Angleterre (28 km), le Cap Gris-Nez est un site exceptionnel pour l'observation des oiseaux migrateurs et du trafic maritime dans le détroit du Pas-de-Calais. Son phare de 72 mètres guide les navires depuis 1957.",
@@ -229,7 +229,7 @@ const locations = [
     {
         id: 5,
         name: "Platier d'Oye",
-        coords: [50.9830, 2.0833],
+        coords: [50.9980, 2.0658],
         category: "nature",
         description: "Le Platier d'Oye est une réserve naturelle située entre Calais et Dunkerque, zone humide d'importance internationale.",
         longDescription: "Classée réserve naturelle en 1987, cette zone humide de 391 hectares est une étape cruciale pour les oiseaux migrateurs. Plus de 320 espèces d'oiseaux y ont été recensées.",
@@ -251,7 +251,7 @@ const locations = [
     {
         id: 6,
         name: "Dunes d'Écault",
-        coords: [50.6663, 1.5755],
+        coords: [50.6615, 1.5867],
         category: "nature",
         description: "Les Dunes d'Écault sont un espace naturel protégé alliant dunes, forêt et plage.",
         longDescription: "S'étendant sur 57 hectares, ce site Natura 2000 offre un écosystème dunaire exceptionnel avec plus de 400 espèces végétales. La forêt domaniale d'Écault ajoute à sa diversité.",
@@ -272,7 +272,7 @@ const locations = [
     {
         id: 7,
         name: "Château d'Hardelot",
-        coords: [50.6656, 1.6150],
+        coords: [50.6458, 1.6115],
         category: "histoire",
         description: "Le Château d'Hardelot est un château médiéval restauré.",
         image: "chateauhardelot.webp",
@@ -314,7 +314,7 @@ const locations = [
     {
         id: 9,
         name: "Musée de la Seconde Guerre Mondiale",
-        coords: [50.8147, 1.6025],
+        coords: [50.8130, 1.6062],
         category: "histoire",
         description: "Musée retraçant l'histoire de la Seconde Guerre mondiale dans la région.",
         image: "musee.webp",
@@ -335,7 +335,7 @@ const locations = [
     {
         id: 10,
         name: "Blockhaus d'Équihen-Plage",
-        coords: [50.6792, 1.5856],
+        coords: [50.6860, 1.5664],
         category: "histoire",
         description: "Vestige de la Seconde Guerre Mondiale sur la plage.",
         image: "blockhaus.webp",
@@ -355,7 +355,7 @@ const locations = [
     {
         id: 11,
         name: "Cimetière militaire de Wimereux",
-        coords: [50.7706, 1.6068],
+        coords: [50.7739, 1.6133],
         category: "histoire",
         description: "Lieu de mémoire pour les soldats de la Première Guerre Mondiale.",
         image: "cimetiere.webp",
@@ -376,7 +376,7 @@ const locations = [
     {
         id: 12,
         name: "Boulogne-sur-Mer (Nausicaá)",
-        coords: [50.7264, 1.6147],
+        coords: [50.7312, 1.5951],
         category: "villes",
         description: "Ville portuaire avec Nausicaá, l'un des plus grands aquariums d'Europe.",
         image: "nausicaa.webp",
@@ -523,7 +523,7 @@ const locations = [
     {
         id: 19,
         name: "Festival de cerfs-volants",
-        coords: [50.4021, 1.5639],
+        coords: [50.4108, 1.5621],
         category: "culture",
         description: "Festival international de cerfs-volants de Berck.",
         image: "cerfvolants.webp",
@@ -544,7 +544,7 @@ const locations = [
     {
         id: 20,
         name: "Fort Mahon",
-        coords: [50.8116, 1.6113],
+        coords: [50.8054, 1.6005],
         category: "culture",
         description: "Fortification côtière du XVIIe siècle.",
         image: "fortmahon.webp",
@@ -565,7 +565,7 @@ const locations = [
     {
         id: 21,
         name: "Forêt de Desvres",
-        coords: [50.6667, 1.8333],
+        coords: [50.6861, 1.8275],
         category: "culture",
         description: "Espace naturel avec sentiers de randonnée.",
         image: "foret.webp",
@@ -605,7 +605,7 @@ const locations = [
     {
         id: 23,
         name: "Hardelot-Plage",
-        coords: [50.6253, 1.5722],
+        coords: [50.6326, 1.5814],
         category: "culture",
         description: "Station balnéaire avec plage de sable fin.",
         image: "hardelot.webp",
@@ -647,7 +647,7 @@ const locations = [
     {
         id: 25,
         name: "Marais Audomarois",
-        coords: [50.7466, 2.2566],
+        coords: [50.7556105, 2.2483027],
         category: "culture",
         description: "Zone humide protégée unique en France.",
         image: "marais.webp",
