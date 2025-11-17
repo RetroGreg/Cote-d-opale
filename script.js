@@ -858,11 +858,7 @@ class AppState {
     }
 
     getTourDelay() {
-        const speedMap = {
-            1: 20000, 2: 15000, 3: 12000, 4: 10000, 5: 8000,
-            6: 7000, 7: 6000, 8: 5000, 9: 4000, 10: 3000
-        };
-        return speedMap[this.tourSpeed] ?? 15000;
+        return 30000; // Fixed 30 seconds per card
     }
 }
 
@@ -892,24 +888,19 @@ class CoteOpaleMap {
         this.addClickListener('start-random', () => this.showRandomLocation());
         
         // Popup controls
-        this.addClickListener('popup-close', () => this.closeDetail());
+        this.addClickListener('popup-close', () => this.handleCloseDetail());
+
+        // Exit tour modal handlers
+        this.addClickListener('confirm-exit-tour', () => {
+            this.stopTour();
+            this.closeExitTourModal();
+            this.closeDetail();
+        });
+        this.addClickListener('cancel-exit-tour', () => this.closeExitTourModal());
         this.addClickListener('popup-favorite', () => this.toggleCurrentFavorite());
-        this.addClickListener('popup-share', () => this.shareLocation());
         this.addClickListener('popup-directions', () => this.showDirections());
         this.addClickListener('popup-weather', () => this.showWeather());
         this.addClickListener('popup-nearby', () => this.showNearby());
-        
-        // Tour controls
-        this.addClickListener('tour-play-pause', () => this.toggleTour());
-        this.addClickListener('tour-stop', () => this.stopTour());
-        this.addClickListener('tour-restart', () => this.restartTour());
-        this.addClickListener('tour-next', () => this.nextTourLocation(true));
-        this.addClickListener('tour-prev', () => this.previousTourLocation());
-        this.addClickListener('tour-toggle', () => this.toggleTourAdvanced());
-        
-        // Tour speed
-        const speedSlider = document.getElementById('tour-speed-slider');
-        speedSlider?.addEventListener('input', (e) => this.handleSpeedChange(e));
         
         // Search
         const searchInput = document.getElementById('search-input');
@@ -1355,10 +1346,27 @@ class CoteOpaleMap {
         return parts.join('');
     }
 
+    handleCloseDetail() {
+        // If in tour mode, show confirmation modal
+        if (this.state.currentView === 'tour' && this.state.isPlaying) {
+            this.showExitTourModal();
+        } else {
+            this.closeDetail();
+        }
+    }
+
     closeDetail() {
         document.getElementById('location-popup').style.display = 'none';
         Utils.updateUrl({ location: null });
         this.updateMarkers();
+    }
+
+    showExitTourModal() {
+        document.getElementById('exit-tour-modal').style.display = 'flex';
+    }
+
+    closeExitTourModal() {
+        document.getElementById('exit-tour-modal').style.display = 'none';
     }
 
     updateMarkers() {
@@ -1414,61 +1422,27 @@ class CoteOpaleMap {
     startTour() {
         this.state.currentView = 'tour';
         this.showMap();
-        
+
         setTimeout(() => {
             this.state.currentLocationIndex = 0;
             this.state.isPlaying = true;
-            this.state.tourStartTime = Date.now();
-            
-            const controls = document.getElementById('tour-controls');
-            controls.style.display = 'flex';
-            controls.classList.add('playing');
-            
-            this.updateTourTimer();
             this.nextTourLocation();
         }, 300);
     }
 
-    toggleTour() {
-        this.state.isPlaying = !this.state.isPlaying;
-        
-        const controls = document.getElementById('tour-controls');
-        controls.classList.toggle('playing', this.state.isPlaying);
-        
-        if (this.state.isPlaying) {
-            this.nextTourLocation();
-        } else {
-            clearTimeout(this.state.tourInterval);
-        }
-    }
+    nextTourLocation() {
+        if (!this.state.isPlaying) return;
 
-    nextTourLocation(manual = false) {
-        if (!manual && !this.state.isPlaying) return;
-        
         if (this.state.currentLocationIndex < locations.length) {
             const location = locations[this.state.currentLocationIndex];
             this.showLocationDetail(location, this.state.currentLocationIndex);
-            this.updateTourProgress();
-            
-            if (!manual) {
-                this.state.tourInterval = setTimeout(() => {
-                    this.state.currentLocationIndex++;
-                    this.nextTourLocation();
-                }, this.state.getTourDelay());
-            } else if (this.state.currentLocationIndex < locations.length - 1) {
+
+            this.state.tourInterval = setTimeout(() => {
                 this.state.currentLocationIndex++;
-            }
+                this.nextTourLocation();
+            }, this.state.getTourDelay());
         } else {
             this.completeTour();
-        }
-    }
-
-    previousTourLocation() {
-        if (this.state.currentLocationIndex > 0) {
-            this.state.currentLocationIndex--;
-            const location = locations[this.state.currentLocationIndex];
-            this.showLocationDetail(location, this.state.currentLocationIndex);
-            this.updateTourProgress();
         }
     }
 
@@ -1476,81 +1450,12 @@ class CoteOpaleMap {
         clearTimeout(this.state.tourInterval);
         this.state.isPlaying = false;
         this.state.currentView = 'map';
-
-        const controls = document.getElementById('tour-controls');
-        if (controls) {
-            controls.style.display = 'none';
-            controls.classList.remove('playing');
-        }
-
         this.closeDetail();
-    }
-
-    restartTour() {
-        clearTimeout(this.state.tourInterval);
-        this.state.currentLocationIndex = 0;
-        this.state.isPlaying = true;
-        this.state.tourStartTime = Date.now();
-
-        const controls = document.getElementById('tour-controls');
-        controls.classList.add('playing');
-
-        this.updateTourTimer();
-        this.updateTourProgress();
-        this.nextTourLocation();
-
-        Toast.show('🔄 Tour recommencé !', 'info', 2000);
-    }
-
-    toggleTourAdvanced() {
-        const controls = document.getElementById('tour-controls');
-        controls?.classList.toggle('expanded');
     }
 
     completeTour() {
         this.stopTour();
         Toast.show('🎉 Tour terminé ! Vous avez exploré tous les lieux.', 'success', 5000);
-    }
-
-    updateTourProgress() {
-        const progress = document.getElementById('tour-progress');
-        const counter = document.getElementById('tour-counter');
-        const current = this.state.currentLocationIndex + 1;
-
-        if (progress) {
-            const percent = (current / locations.length) * 100;
-            progress.style.width = `${percent}%`;
-        }
-
-        if (counter) counter.textContent = `${current} / ${locations.length}`;
-    }
-
-    updateTourTimer() {
-        if (!this.state.tourStartTime) return;
-
-        const elapsed = Math.floor((Date.now() - this.state.tourStartTime) / 1000);
-        const timeElement = document.getElementById('tour-time');
-        if (timeElement) timeElement.textContent = Utils.formatTime(elapsed);
-
-        if (this.state.isPlaying) {
-            requestAnimationFrame(() => this.updateTourTimer());
-        }
-    }
-
-    handleSpeedChange(e) {
-        const speed = parseInt(e.target.value);
-        this.state.setTourSpeed(speed);
-        const delay = this.state.getTourDelay();
-        document.getElementById('tour-speed-value').textContent = `${delay / 1000}s`;
-
-        // Apply speed change immediately if tour is playing
-        if (this.state.isPlaying && this.state.tourInterval) {
-            clearTimeout(this.state.tourInterval);
-            this.state.tourInterval = setTimeout(() => {
-                this.state.currentLocationIndex++;
-                this.nextTourLocation();
-            }, delay);
-        }
     }
 
     // ===== SEARCH FUNCTIONALITY =====
@@ -1763,10 +1668,7 @@ class CoteOpaleMap {
             }
         }
 
-        if (this.state.currentView === 'tour' && e.key === ' ') {
-            e.preventDefault();
-            this.toggleTour();
-        }
+        // Tour mode doesn't have manual controls anymore
     }
 
     // ===== RESIZE HANDLING =====

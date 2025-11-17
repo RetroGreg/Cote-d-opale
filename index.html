@@ -214,9 +214,6 @@
                 <button id="popup-favorite" class="popup-btn favorite" aria-label="Ajouter aux favoris">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </button>
-                <button id="popup-share" class="popup-btn share" aria-label="Partager">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
-                </button>
             </div>
             
             <div id="popup-content" class="popup-body">
@@ -296,25 +293,16 @@
     <!-- Toast notifications -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- Share modal -->
-    <div id="share-modal" class="modal" style="display: none;">
-        <div class="modal-content">
-            <h3>Partager ce lieu</h3>
-            <div class="share-options">
-                <button class="share-option" data-share="copy">
-                    📋 Copier le lien
-                </button>
-                <button class="share-option" data-share="facebook">
-                    📘 Facebook
-                </button>
-                <button class="share-option" data-share="twitter">
-                    🐦 Twitter
-                </button>
-                <button class="share-option" data-share="whatsapp">
-                    💬 WhatsApp
-                </button>
+    <!-- Exit tour confirmation modal -->
+    <div id="exit-tour-modal" class="modal" style="display: none;">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">🛑</div>
+            <h3>Quitter le tour guidé ?</h3>
+            <p>Voulez-vous vraiment arrêter le tour automatique ?</p>
+            <div class="confirm-actions">
+                <button id="confirm-exit-tour" class="btn-confirm">Oui, quitter</button>
+                <button id="cancel-exit-tour" class="btn-cancel">Non, continuer</button>
             </div>
-            <button class="modal-close">Fermer</button>
         </div>
     </div>
 

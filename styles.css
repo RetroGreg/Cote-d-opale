@@ -977,23 +977,26 @@ body.dark-mode #map {
   transform: translateX(-50%);
   width: 90%;
   max-width: 420px;
-  z-index: var(--z-search);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-primary);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(0, 0, 0, 0.1);
   border-radius: var(--rounded-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   overflow: hidden;
   transition: all var(--transition-fast);
+  pointer-events: auto;
 }
 
 .search-container:focus-within {
-  box-shadow: var(--shadow-xl);
-  border-color: var(--border-focus);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  border-color: var(--primary-500);
 }
 
 body.dark-mode .search-container {
-  background: var(--dark-surface);
-  border-color: var(--dark-surface-2);
+  background: rgba(30, 41, 59, 0.98);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 .search-input {
@@ -1003,6 +1006,19 @@ body.dark-mode .search-container {
   font-size: 1rem;
   background: transparent;
   outline: none;
+  color: var(--text-primary);
+}
+
+.search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+body.dark-mode .search-input {
+  color: var(--dark-text);
+}
+
+body.dark-mode .search-input::placeholder {
+  color: var(--dark-text-secondary);
 }
 
 /* Search clear button */
@@ -1663,11 +1679,28 @@ body.dark-mode .popup-content {
   padding: var(--space-4);
   border-bottom: 1px solid var(--border-primary);
   display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
   z-index: 10;
   backdrop-filter: blur(8px);
   background: rgba(255, 255, 255, 0.95);
+}
+
+.popup-header-left {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.location-popup.tour-mode .popup-header-left {
+  display: flex;
+}
+
+.popup-header-right {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
 }
 
 body.dark-mode .popup-header {
@@ -2345,23 +2378,40 @@ body.dark-mode .popup-action-btn {
 
 /* ===== TOUR CONTROLS ===== */
 .tour-controls {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--rounded-xl);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-  padding: var(--space-6);
-  z-index: 10000;
-  min-width: 420px;
-  animation: slideInUp 0.3s ease;
+  display: none;
 }
 
-body.dark-mode .tour-controls {
-  background: var(--dark-surface);
-  border-color: var(--dark-surface-2);
+.tour-controls-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.tour-progress-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 300px;
+}
+
+.tour-progress-bar-small {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+body.dark-mode .tour-progress-bar-small {
+  background: var(--dark-surface-2);
+}
+
+.tour-progress-bar-small .tour-progress {
+  height: 100%;
+  background: var(--primary-500);
+  transition: width 0.3s ease;
 }
 
 .tour-header {
@@ -2741,6 +2791,83 @@ body.dark-mode .modal-content h3 {
   color: var(--dark-text);
 }
 
+/* Confirmation modal styles */
+.confirm-modal {
+  text-align: center;
+  max-width: 420px;
+}
+
+.confirm-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.confirm-modal h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.confirm-modal p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-base);
+}
+
+body.dark-mode .confirm-modal p {
+  color: var(--dark-text-secondary);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.btn-confirm,
+.btn-cancel {
+  flex: 1;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--rounded-lg);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.btn-confirm {
+  background: var(--red-500);
+  color: white;
+}
+
+.btn-confirm:hover {
+  background: var(--red-600);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-cancel {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+.btn-cancel:hover {
+  background: var(--bg-tertiary);
+  transform: translateY(-1px);
+}
+
+body.dark-mode .btn-cancel {
+  background: var(--dark-surface-2);
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .btn-cancel:hover {
+  background: var(--dark-surface-3);
+}
+
 .share-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3027,30 +3154,24 @@ body.dark-mode .mobile-menu-section h3 {
     animation: slideInFromBottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* In tour mode, leave space for controls at bottom */
-  .location-popup.tour-mode .popup-content {
-    height: auto;
-    max-height: calc(100vh - 220px);
-    overflow-y: auto;
-  }
-
-  /* When tour controls are expanded, reduce popup height further */
-  .tour-controls.expanded ~ * .location-popup.tour-mode .popup-content,
-  body:has(.tour-controls.expanded) .location-popup.tour-mode .popup-content {
-    max-height: calc(100vh - 400px);
-  }
 
   .popup-body {
     padding: var(--space-4);
   }
 
-  /* Ensure all controls are below popup */
-  .search-container,
+  /* Ensure all controls are below popup (except search) */
   .dark-mode-toggle,
   .favorites-control,
   .home-control,
   .filter-controls {
     z-index: 100 !important;
+  }
+
+  /* Keep search bar visible above everything */
+  .search-container {
+    z-index: 1000 !important;
+    width: 95%;
+    top: 0.5rem;
   }
 
   .popup-footer {
@@ -3087,54 +3208,46 @@ body.dark-mode .mobile-menu-section h3 {
     font-size: var(--text-sm);
   }
 
-  .tour-controls {
-    bottom: 1rem;
-    left: 1rem;
-    right: 1rem;
-    transform: none;
-    min-width: auto;
-    padding: var(--space-4);
-  }
-
-  /* Compact tour controls for mobile */
-  .tour-toggle {
-    display: block;
-  }
-
-  .tour-advanced {
-    max-height: 0;
-    opacity: 0;
-    margin-top: 0;
-  }
-
-  .tour-controls.expanded .tour-advanced {
-    max-height: 500px;
-    opacity: 1;
-    margin-top: var(--space-3);
-  }
-
-  .tour-header h3 {
-    font-size: var(--text-sm);
-  }
-
-  .tour-main {
+  /* Mobile: Compact inline tour controls */
+  .popup-header {
+    padding: var(--space-3);
     gap: var(--space-2);
   }
 
-  .tour-actions {
-    flex-direction: column;
-    gap: var(--space-2);
+  .tour-controls-inline {
+    gap: var(--space-1);
   }
 
-  .tour-actions button {
-    font-size: var(--text-xs);
-    padding: var(--space-2);
+  .tour-progress-inline {
+    display: none;
+  }
+
+  .tour-counter {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .tour-time {
+    display: none;
   }
 
   .tour-nav,
   .play-pause {
-    min-width: 52px;
-    min-height: 52px;
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+    padding: 0;
+  }
+
+  .popup-header-left {
+    gap: var(--space-1);
+  }
+
+  .popup-btn {
+    width: 36px;
+    height: 36px;
   }
 
   .favorites-panel {
